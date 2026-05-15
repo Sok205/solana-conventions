@@ -1,0 +1,39 @@
+[package]
+name = "hook-tally"
+version = "0.1.0"
+description = "Token-2022 Transfer Hook — per-holder sends/receives counter (educational)"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "hook_tally"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = "1.0.1"
+anchor-spl = { version = "1.0.1", features = ["token", "token_2022"] }
+spl-tlv-account-resolution = "0.10"
+spl-transfer-hook-interface = "0.10"
+spl-token-2022-interface = "2.1"
+spl-discriminator = "0.4"
+
+[dev-dependencies]
+litesvm = "0.10.0"
+solana-message = "3.0.1"
+solana-transaction = "3.0.2"
+solana-signer = "3.0.0"
+solana-keypair = "3.0.1"
+solana-system-interface = "3"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

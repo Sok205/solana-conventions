@@ -1,0 +1,24 @@
+# Rust / Anchor
+target/
+**/target/
+.anchor/
+**/.anchor/
+test-ledger/
+.surfpool/
+**/*.rs.bk
+
+# Node / Vite
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+*.log
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
